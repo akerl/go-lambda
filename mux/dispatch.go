@@ -11,6 +11,8 @@ type Dispatcher struct {
 }
 
 // Handle handles an incoming request by checking for a matching receiver
+//
+//revive:disable-next-line:cognitive-complexity
 func (d *Dispatcher) Handle(req events.Request) (events.Response, error) {
 	for _, h := range d.Receivers {
 		if h.Check(req) {

@@ -1,3 +1,6 @@
+// Package cloudwatch defines common AWS CloudWatch entities
+//
+//revive:disable-next-line:max-public-structs
 package cloudwatch
 
 import (
@@ -19,17 +22,17 @@ type SNSEventRecord struct {
 
 // SNSEntity is the message details for the SNS event
 type SNSEntity struct {
-	Signature         string                 `json:"Signature"`
-	MessageID         string                 `json:"MessageId"`
-	Type              string                 `json:"Type"`
-	TopicArn          string                 `json:"TopicArn"`
-	MessageAttributes map[string]interface{} `json:"MessageAttributes"`
-	SignatureVersion  string                 `json:"SignatureVersion"`
-	Timestamp         string                 `json:"Timestamp"`
-	SigningCertURL    string                 `json:"SigningCertUrl"`
-	Message           string                 `json:"Message"`
-	UnsubscribeURL    string                 `json:"UnsubscribeUrl"`
-	Subject           string                 `json:"Subject"`
+	Signature         string         `json:"Signature"`
+	MessageID         string         `json:"MessageId"`
+	Type              string         `json:"Type"`
+	TopicArn          string         `json:"TopicArn"`
+	MessageAttributes map[string]any `json:"MessageAttributes"`
+	SignatureVersion  string         `json:"SignatureVersion"`
+	Timestamp         string         `json:"Timestamp"`
+	SigningCertURL    string         `json:"SigningCertUrl"`
+	Message           string         `json:"Message"`
+	UnsubscribeURL    string         `json:"UnsubscribeUrl"`
+	Subject           string         `json:"Subject"`
 }
 
 // AlarmMessage describes a CloudWatch Alarm SNS event

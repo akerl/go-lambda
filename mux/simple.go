@@ -36,7 +36,10 @@ func (rs *SimpleReceiver) Handle(req events.Request) (events.Response, error) {
 	return rs.HandleFunc(req)
 }
 
-// Error generates an error events.Response of the events.Request could not be handled
+// Error generates an error events.Response of the events.Request could not be
+// handled
+//
+//revive:disable-next-line:line-length-limit
 func (rs *SimpleReceiver) Error(req events.Request, err error) (events.Response, error) {
 	if rs.ErrorFunc == nil {
 		rs.ErrorFunc = NoError

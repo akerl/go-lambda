@@ -1,3 +1,4 @@
+// Package mux defines a muxer that handles incoming request routing
 package mux
 
 import (
@@ -14,6 +15,8 @@ type Receiver interface {
 }
 
 // NewReceiver generates a receiver from functions
+//
+// revive:disable-next-line:line-length-limit
 func NewReceiver(cf CheckFunc, af HandleFunc, hf HandleFunc, ef ErrorFunc) Receiver {
 	return &SimpleReceiver{
 		CheckFunc:  cf,
@@ -34,7 +37,8 @@ type CheckFunc func(events.Request) bool
 // HandleFunc takes a events.Request and returns a events.Response and error
 type HandleFunc func(events.Request) (events.Response, error)
 
-// ErrorFunc takes a events.Request and error and returns a crafted error events.Response
+// ErrorFunc takes a events.Request and error and returns a crafted error
+// events.Response
 type ErrorFunc func(events.Request, error) (events.Response, error)
 
 // NoCheck is an empty CheckFunc

@@ -1,3 +1,4 @@
+// Package events defines common API Gateway event behavior
 package events
 
 import (
@@ -44,13 +45,13 @@ func (r *Request) BodyAsParams() (map[string]string, error) {
 
 // ToHTTP returns the API Gateway request as an HTTP Request object
 func (r *Request) ToHTTP() (*http.Request, error) {
-	url := "https://" + r.Headers["Host"] + r.Path
+	u := "https://" + r.Headers["Host"] + r.Path
 	body, err := r.DecodedBody()
 	if err != nil {
 		return &http.Request{}, err
 	}
 	bodyBytes := bytes.NewBufferString(body)
-	hr, err := http.NewRequest(r.HTTPMethod, url, bodyBytes)
+	hr, err := http.NewRequest(r.HTTPMethod, u, bodyBytes)
 	if err != nil {
 		return hr, err
 	}
@@ -62,25 +63,25 @@ func (r *Request) ToHTTP() (*http.Request, error) {
 
 // Fail returns a message with an HTTP 500
 func Fail(msg string) (Response, error) {
-	return Respond(500, msg)
+	return Respond(http.StatusInternalServerError, msg)
 }
 
 // Succeed returns a message with an HTTP 200
 func Succeed(msg string) (Response, error) {
-	return Respond(200, msg)
+	return Respond(http.StatusOK, msg)
 }
 
 // Reject returns a message with an HTTP 403
 func Reject(msg string) (Response, error) {
-	return Respond(403, msg)
+	return Respond(http.StatusForbidden, msg)
 }
 
 // Redirect returns a redirect to a new URL
-func Redirect(url string, code int) (Response, error) {
+func Redirect(u string, code int) (Response, error) {
 	return Response{
 		StatusCode: code,
 		Headers: map[string]string{
-			"Location": url,
+			"Location": u,
 		},
 	}, nil
 }

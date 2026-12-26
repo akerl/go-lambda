@@ -1,7 +1,7 @@
 package s3
 
 import (
-	"fmt"
+	"errors"
 	"os"
 	"time"
 
@@ -12,7 +12,7 @@ import (
 type ConfigFile struct {
 	Bucket      string
 	Key         string
-	Config      interface{}
+	Config      any
 	LastUpdated int64
 	OnSuccess   func(*ConfigFile)
 	OnError     func(*ConfigFile, error)
@@ -21,10 +21,10 @@ type ConfigFile struct {
 // Load downloads and parses the S3 config object
 func (c *ConfigFile) Load() error {
 	if c.Bucket == "" {
-		return fmt.Errorf("bucket not provided")
+		return errors.New("bucket not provided")
 	}
 	if c.Key == "" {
-		return fmt.Errorf("s3 key not provided")
+		return errors.New("s3 key not provided")
 	}
 	obj, err := GetObject(c.Bucket, c.Key)
 	if err != nil {
@@ -34,7 +34,7 @@ func (c *ConfigFile) Load() error {
 }
 
 // GetConfig loads a config struct from an S3 object
-func GetConfig(bucket, key string, config interface{}) (*ConfigFile, error) {
+func GetConfig(bucket, key string, config any) (*ConfigFile, error) {
 	c := &ConfigFile{
 		Bucket: bucket,
 		Key:    key,
@@ -44,19 +44,22 @@ func GetConfig(bucket, key string, config interface{}) (*ConfigFile, error) {
 	return c, err
 }
 
-// GetConfigFromEnv loads a config struct using bucket/object names from the environment
-func GetConfigFromEnv(config interface{}) (*ConfigFile, error) {
+// GetConfigFromEnv loads a config struct using bucket/object names from the
+// environment
+func GetConfigFromEnv(config any) (*ConfigFile, error) {
 	bucket := os.Getenv("S3_BUCKET")
 	key := os.Getenv("S3_KEY")
 	return GetConfig(bucket, key, config)
 }
 
 // Autoreload enables reloading every $interval seconds
+//
+//revive:disable-next-line:cognitive-complexity
 func (c *ConfigFile) Autoreload(delay int) {
 	go func(c *ConfigFile, delay int) {
 		for {
-			now := time.Now().Unix()
-			if c.LastUpdated+int64(delay) < now {
+			nowSec := time.Now().Unix()
+			if c.LastUpdated+int64(delay) < nowSec {
 				if err := c.Load(); err == nil {
 					if c.OnSuccess != nil {
 						c.OnSuccess(c)

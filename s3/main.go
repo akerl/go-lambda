@@ -1,3 +1,4 @@
+// Package s3 defines helper functions for handling S3-based content
 package s3
 
 import (

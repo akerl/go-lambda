@@ -34,10 +34,16 @@ func (r *Route) Handle(req events.Request) (events.Response, error) {
 
 // NewRoute is a helper to convert a regexp and handlefunc into a Route Receiver
 func NewRoute(path *regexp.Regexp, handler HandleFunc) *Route {
-	return &Route{Path: path, SimpleReceiver: SimpleReceiver{HandleFunc: handler}}
+	return &Route{
+		Path:           path,
+		SimpleReceiver: SimpleReceiver{HandleFunc: handler},
+	}
 }
 
-// NewRouteWithAuth is a helper to conver a regexp, handler, and auth func into a Route Receiver
+// NewRouteWithAuth is a helper to conver a regexp, handler, and auth func into
+// a Route Receiver
+//
+//revive:disable-next-line:line-length-limit
 func NewRouteWithAuth(path *regexp.Regexp, handler HandleFunc, auth HandleFunc) *Route {
 	return &Route{
 		Path:           path,

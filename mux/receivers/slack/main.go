@@ -1,3 +1,4 @@
+// Package slack handles slack hooks
 package slack
 
 import (
@@ -15,12 +16,14 @@ type Handler struct {
 }
 
 // Check validates the Slack body parameter exists
-func (h *Handler) Check(req events.Request) bool {
+func (*Handler) Check(req events.Request) bool {
 	bodyParams, err := req.BodyAsParams()
 	return err == nil && bodyParams["trigger_id"] != ""
 }
 
 // Auth checks if the auth token is valid
+//
+//revive:disable-next-line:cognitive-complexity
 func (h *Handler) Auth(req events.Request) (events.Response, error) {
 	if len(h.SigningTokens) == 0 {
 		return events.Reject("no signing tokens provided")

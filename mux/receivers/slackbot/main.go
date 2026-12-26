@@ -1,7 +1,9 @@
-package slack
+// Package slackbot defines a handler for Slack slash commands with events
+package slackbot
 
 import (
 	"encoding/json"
+	"net/http"
 
 	"github.com/akerl/go-lambda/apigw/events"
 	"github.com/slack-go/slack"
@@ -16,12 +18,14 @@ type Handler struct {
 }
 
 // Check validates the Slack body parameter exists
-func (h *Handler) Check(req events.Request) bool {
+func (*Handler) Check(req events.Request) bool {
 	bodyParams, err := req.BodyAsParams()
 	return err == nil && bodyParams["trigger_id"] != ""
 }
 
 // Auth checks if the auth token is valid
+//
+//revive:disable-next-line:cognitive-complexity
 func (h *Handler) Auth(req events.Request) (events.Response, error) {
 	if len(h.SigningTokens) == 0 {
 		return events.Reject("no signing tokens provided")
@@ -71,7 +75,7 @@ func (h *Handler) Handle(req events.Request) (events.Response, error) {
 			return events.Fail("failed to unmarshal challenge")
 		}
 		return events.Response{
-			StatusCode: 200,
+			StatusCode: http.StatusOK,
 			Headers: map[string]string{
 				"Content-Type": "text",
 			},

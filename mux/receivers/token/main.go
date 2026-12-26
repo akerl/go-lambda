@@ -1,3 +1,4 @@
+// Package token describes an auth handler that checks bearer tokens
 package token
 
 import (
@@ -20,7 +21,7 @@ type Handler struct {
 }
 
 // Check validates the Slack body parameter exists
-func (h *Handler) Check(req events.Request) bool {
+func (*Handler) Check(req events.Request) bool {
 	return req.Headers[headerName] != ""
 }
 
